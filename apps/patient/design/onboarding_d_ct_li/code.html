@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Bienvenue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#1a1c1e",
+                        "tertiary-fixed": "#dfe3e7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#007147",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container": "#eeeef0",
+                        "surface-container-highest": "#e2e2e5",
+                        "tertiary": "#3f4447",
+                        "on-secondary-fixed-variant": "#005232",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c3c6d6",
+                        "surface-container-high": "#e8e8ea",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "on-tertiary-container": "#cfd3d7",
+                        "on-background": "#1a1c1e",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0c56d0",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-container": "#75f8b3",
+                        "outline": "#737685",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c4d2ff",
+                        "surface-bright": "#f9f9fc",
+                        "primary": "#003d9b",
+                        "surface-variant": "#e2e2e5",
+                        "surface-dim": "#dadadc",
+                        "on-tertiary-fixed": "#171c1f",
+                        "inverse-surface": "#2f3133",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f3",
+                        "secondary-fixed": "#78fbb6",
+                        "surface-container-low": "#f3f3f6",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "primary-container": "#0052cc",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "background": "#f9f9fc",
+                        "tertiary-container": "#565b5f",
+                        "tertiary-fixed-dim": "#c3c7cb",
+                        "on-surface-variant": "#434654",
+                        "secondary": "#006d43",
+                        "on-primary-fixed": "#001848",
+                        "secondary-fixed-dim": "#59de9b",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9fc",
+                        "on-secondary-fixed": "#002111"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "stack-lg": "24px",
+                        "unit": "4px",
+                        "container-margin": "20px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    fontFamily: {
+                        "headline-sm": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "display-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "label-md": ["14px", { lineHeight: "20px", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel-slide {
+            scroll-snap-align: start;
+            flex: 0 0 100%;
+        }
+        .dot {
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+        .dot.active {
+            width: 24px;
+            background-color: #003d9b; /* primary */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface h-screen flex flex-col font-body-md overflow-hidden">
+<!-- Top App Bar (Simplified for Onboarding) -->
+<header class="w-full top-0 sticky bg-surface dark:bg-on-surface shadow-sm z-50 flex items-center justify-center px-container-margin py-stack-md">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">
+            DÔCTÔLI
+        </h1>
+<button class="absolute right-container-margin font-label-md text-primary hover:opacity-80 transition-opacity" id="skip-btn">
+            Passer
+        </button>
+</header>
+<!-- Main Content: Carousel -->
+<main class="flex-1 flex flex-col relative overflow-hidden">
+<div class="carousel-container flex w-full h-full overflow-x-auto smooth-scroll items-center" id="carousel">
+<!-- Slide 1 -->
+<div class="carousel-slide h-full flex flex-col items-center justify-center px-container-margin pb-stack-lg">
+<div class="w-full max-w-sm aspect-square mb-stack-lg bg-surface-container rounded-3xl overflow-hidden flex items-center justify-center p-8 shadow-sm">
+<img class="w-full h-full object-contain mix-blend-multiply" data-alt="A clean, modern, flat vector illustration showing a simplified smartphone screen with medicine bottles and a delivery box popping out. The style is corporate modern medical, using predominantly medical blue and soft health green on a clean white background. High contrast, clear shapes, friendly but professional tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEKWSL1EujDhVxKbrDBsyJOdkuoeMOz4WDrFufMyhSvt-zMt-oIMwj17YEvNeikDM84iSSA0LbKJKXRK3VDD2uV79Df58ia0zLqOglrzjZR6mEPp_qZXzmRgq2UJwnSF6j89MJ_NahiXF3WBaEsOYotAujAUDRr_ybj0RwypaeDgPmhr5Gfio0c4ZTQJoo0ERgowZVu7Rgeg6i9Sx1DFfiPYb4baoABTiUZ-MsH9T3c3Cn4RwQe20s5w"/>
+</div>
+<div class="text-center max-w-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-sm">Commander ses médicaments facilement</h2>
+<p class="font-body-md text-on-surface-variant">Accédez à un large choix de produits pharmaceutiques et faites-vous livrer où que vous soyez en Guinée.</p>
+</div>
+</div>
+<!-- Slide 2 -->
+<div class="carousel-slide h-full flex flex-col items-center justify-center px-container-margin pb-stack-lg">
+<div class="w-full max-w-sm aspect-square mb-stack-lg bg-surface-container rounded-3xl overflow-hidden flex items-center justify-center p-8 shadow-sm">
+<img class="w-full h-full object-contain mix-blend-multiply" data-alt="A clean, modern, flat vector illustration showing a stylized document or medical prescription being scanned by a smartphone camera frame. The aesthetic is corporate modern medical, utilizing primary medical blue and secondary soft green on a pristine white background. Trustworthy, clean, and highly legible design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDble4STEYoYDdyvUN8_mhzcfLNVPE18Sdae1btvexMEyhXRc7QKjtOsIG0AZhVjlNbSOQvvf9QsfpIM_oivrDTcDay3Jry1wE5PvjKeI0Ij8kYic5vZ6x9xBVfc_cI5_hn1FGpet7-gKFZwZNcNA45SuKTlpwmZKttjg_VHCKCiu-dCQscR3b6ejLkTrHxeVfKit8QwVTKlFVRBEXJWqibg8oqjc5ZqymAFIZO9fGjZgLOc5outslf4g"/>
+</div>
+<div class="text-center max-w-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-sm">Envoyer son ordonnance</h2>
+<p class="font-body-md text-on-surface-variant">Prenez une simple photo de votre ordonnance médicale pour qu'elle soit traitée rapidement par nos pharmaciens partenaires.</p>
+</div>
+</div>
+<!-- Slide 3 -->
+<div class="carousel-slide h-full flex flex-col items-center justify-center px-container-margin pb-stack-lg">
+<div class="w-full max-w-sm aspect-square mb-stack-lg bg-surface-container rounded-3xl overflow-hidden flex items-center justify-center p-8 shadow-sm">
+<img class="w-full h-full object-contain mix-blend-multiply" data-alt="A clean, modern, flat vector illustration depicting a friendly doctor with a stethoscope appearing on a stylized tablet or smartphone screen, symbolizing a telehealth video call. The style is clinical yet warm, using medical blue and soft green accents against a bright white background. Corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJPX7aypuWA73NFnxqnH5UJelsLUP_nhqZ3oJ03g0x6mCxWFs5C5Ji5gihtylyAIk8qUBB6aRESprIcRwZOrhk-fZhDoIIknsUJzS7-LycbTFocUg205UVdTDD_O8M8ICof48vi3aq6_NDAcXq0AFNFQuq1sGImT6lI1BfYsuBirAyOqlXLuz2X-OoTboUgYVFdoJ8aPfh4douMWnESjmGys_UhYvTP_S8mLfcuF3TORsw8qJHfT7T4w"/>
+</div>
+<div class="text-center max-w-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-sm">Consulter un médecin en ligne</h2>
+<p class="font-body-md text-on-surface-variant">Prenez rendez-vous et effectuez des téléconsultations sécurisées avec des professionnels de santé qualifiés.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<footer class="bg-surface w-full px-container-margin py-stack-lg pb-[calc(24px+env(safe-area-inset-bottom))] flex flex-col items-center justify-between z-10 shadow-[0_-4px_12px_rgba(0,82,204,0.08)]">
+<!-- Pagination Dots -->
+<div class="flex gap-2 mb-stack-lg" id="pagination">
+<div class="dot active h-2 w-2 rounded-full bg-surface-variant cursor-pointer" data-index="0"></div>
+<div class="dot h-2 w-2 rounded-full bg-surface-variant cursor-pointer" data-index="1"></div>
+<div class="dot h-2 w-2 rounded-full bg-surface-variant cursor-pointer" data-index="2"></div>
+</div>
+<!-- Action Button -->
+<button class="w-full max-w-md bg-primary text-on-primary font-label-md text-label-md py-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-md" id="next-btn">
+<span>Suivant</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('carousel');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.dot');
+            const nextBtn = document.getElementById('next-btn');
+            const btnText = nextBtn.querySelector('span');
+            const skipBtn = document.getElementById('skip-btn');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            const updateUI = (index) => {
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.classList.add('active');
+                        dot.classList.remove('bg-surface-variant');
+                        dot.classList.add('bg-primary');
+                    } else {
+                        dot.classList.remove('active');
+                        dot.classList.add('bg-surface-variant');
+                        dot.classList.remove('bg-primary');
+                    }
+                });
+
+                if (index === totalSlides - 1) {
+                    btnText.textContent = 'Commencer';
+                    skipBtn.style.opacity = '0';
+                    skipBtn.style.pointerEvents = 'none';
+                } else {
+                    btnText.textContent = 'Suivant';
+                    skipBtn.style.opacity = '1';
+                    skipBtn.style.pointerEvents = 'auto';
+                }
+            };
+
+            carousel.addEventListener('scroll', () => {
+                const scrollPosition = carousel.scrollLeft;
+                const slideWidth = carousel.clientWidth;
+                currentSlide = Math.round(scrollPosition / slideWidth);
+                updateUI(currentSlide);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    carousel.scrollTo({
+                        left: currentSlide * carousel.clientWidth,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    // Action to finish onboarding
+                    console.log('Onboarding Complete');
+                    // window.location.href = '/home';
+                }
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    carousel.scrollTo({
+                        left: index * carousel.clientWidth,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            skipBtn.addEventListener('click', () => {
+                carousel.scrollTo({
+                    left: (totalSlides - 1) * carousel.clientWidth,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>

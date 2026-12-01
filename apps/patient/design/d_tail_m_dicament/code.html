@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Détails du médicament</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#c4d2ff",
+                        "primary": "#003d9b",
+                        "surface-bright": "#f9f9fc",
+                        "surface-container-high": "#e8e8ea",
+                        "tertiary": "#3f4447",
+                        "surface-tint": "#0c56d0",
+                        "primary-container": "#0052cc",
+                        "inverse-surface": "#2f3133",
+                        "secondary-container": "#75f8b3",
+                        "background": "#f9f9fc",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1a1c1e",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#59de9b",
+                        "on-tertiary-fixed": "#171c1f",
+                        "on-secondary-fixed": "#002111",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d6",
+                        "surface-variant": "#e2e2e5",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-container": "#eeeef0",
+                        "on-secondary-fixed-variant": "#005232",
+                        "secondary": "#006d43",
+                        "inverse-on-surface": "#f0f0f3",
+                        "on-secondary-container": "#007147",
+                        "surface-dim": "#dadadc",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f3f6",
+                        "primary-fixed": "#dae2ff",
+                        "surface": "#f9f9fc",
+                        "secondary-fixed": "#78fbb6",
+                        "on-tertiary-container": "#cfd3d7",
+                        "surface-container-highest": "#e2e2e5",
+                        "outline": "#737685",
+                        "tertiary-fixed": "#dfe3e7",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1a1c1e",
+                        "on-primary-fixed": "#001848",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "on-surface-variant": "#434654",
+                        "tertiary-fixed-dim": "#c3c7cb",
+                        "tertiary-container": "#565b5f",
+                        "inverse-primary": "#b2c5ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-margin": "20px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Outfit"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Hide default detail marker for custom accordion */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased">
+<!-- Header (Task-focused context: Back button replaces global nav) -->
+<header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-sm px-container-margin py-stack-sm flex items-center justify-between">
+<button aria-label="Retour" class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div class="relative">
+<button aria-label="Panier" class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-lowest shadow-sm hover:bg-surface-container-highest transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+</button>
+<span class="absolute top-1 right-1 bg-error text-on-error font-label-sm text-label-sm w-5 h-5 flex items-center justify-center rounded-full border-2 border-surface">2</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-container-margin pb-32 pt-stack-sm">
+<!-- Product Image Section -->
+<div class="w-full aspect-square bg-surface-container-low rounded-xl overflow-hidden mb-stack-lg relative shadow-sm flex items-center justify-center border border-surface-variant">
+<!-- Badge -->
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wide font-bold z-10 shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                Sans ordonnance
+            </div>
+<img class="w-4/5 h-4/5 object-contain" data-alt="A professional, high-resolution product photograph of a modern medicine box labeled 'Paracétamol 500mg'. The box features clean medical blue and crisp white branding consistent with a trusted healthcare entity. It is centered on a sterile, reflective white surface with bright, soft studio lighting. The aesthetic is extremely clean, minimalist, and conveys absolute clinical reliability and modern pharmaceutical design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Et2m7MxJGog_J2yH4HKkhdaQ3E_9ahZH1UB-kAOf7BMGGGzecUlck861WbT3YvEforj8YMDWzDzQ5LRbhjB5E_7iZu3fCYJpLJLDRGCAKoDP6h6HE4GzR7KSk_lmCDiFgYSP3RhrMSjsD1cv9Jw9gg3La4NFa4ywXb7-5qOkVg-sy0cgUlZa6xsiL2U1D3jU1ErJLcfgNMrH6O0TsOKjXvUoECVHC-IcFmArXIEsOCrCm_0ACZnugg"/>
+</div>
+<!-- Product Information -->
+<div class="mb-stack-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-unit">Paracétamol 500mg</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Boîte de 16 comprimés. Utilisé pour soulager la douleur légère à modérée et réduire la fièvre. Recommandé pour les maux de tête et courbatures.
+            </p>
+</div>
+<!-- Pricing & Quantity Stepper -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-stack-md mb-stack-lg p-stack-md bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Prix Unitaire</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">15.000 GNF</span>
+</div>
+<div class="flex items-center self-start sm:self-auto bg-surface-container rounded-full p-1 border border-surface-variant/50">
+<button aria-label="Diminuer la quantité" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-lowest shadow-sm text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" id="btn-minus">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="w-12 text-center font-headline-sm text-headline-sm text-on-surface font-bold" id="qty-display">1</span>
+<button aria-label="Augmenter la quantité" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-lowest shadow-sm text-primary hover:bg-primary-container hover:text-on-primary-container active:scale-95 transition-all" id="btn-plus">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Collapsible Details Section -->
+<div class="space-y-stack-sm">
+<!-- Posologie -->
+<details class="group bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm overflow-hidden" open="">
+<summary class="flex items-center justify-between p-stack-md cursor-pointer list-none hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-weight="fill">medical_information</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Posologie</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-300">expand_more</span>
+</summary>
+<div class="px-stack-md pb-stack-md font-body-md text-body-md text-on-surface-variant pt-stack-sm bg-surface-container-lowest">
+<p>1 à 2 comprimés par prise, à renouveler en cas de besoin au bout de 4 à 6 heures minimum.</p>
+<p class="mt-2 font-bold text-error">Ne pas dépasser 6 comprimés (3 grammes) par jour sans avis médical.</p>
+</div>
+</details>
+<!-- Effets secondaires -->
+<details class="group bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm overflow-hidden">
+<summary class="flex items-center justify-between p-stack-md cursor-pointer list-none hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Effets secondaires</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-300">expand_more</span>
+</summary>
+<div class="px-stack-md pb-stack-md font-body-md text-body-md text-on-surface-variant pt-stack-sm bg-surface-container-lowest border-t border-surface-variant/30">
+<p>Exceptionnellement : réactions allergiques cutanées (éruption, rougeur).</p>
+<p class="mt-2">En cas de surdosage, risque grave de toxicité pour le foie. Consultez immédiatement un médecin.</p>
+</div>
+</details>
+<!-- Conservation -->
+<details class="group bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm overflow-hidden">
+<summary class="flex items-center justify-between p-stack-md cursor-pointer list-none hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[20px]">ac_unit</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Conservation</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-300">expand_more</span>
+</summary>
+<div class="px-stack-md pb-stack-md font-body-md text-body-md text-on-surface-variant pt-stack-sm bg-surface-container-lowest border-t border-surface-variant/30">
+<p>À conserver à une température ne dépassant pas 30°C, à l'abri de l'humidité.</p>
+<p class="mt-2 font-bold">Tenir hors de la vue et de la portée des enfants.</p>
+</div>
+</details>
+</div>
+</main>
+<!-- Bottom Fixed Action Bar -->
+<div class="fixed bottom-0 left-0 w-full p-container-margin bg-surface/95 backdrop-blur-md border-t border-surface-variant z-40 pb-[calc(20px+env(safe-area-inset-bottom))]">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl flex items-center justify-center gap-3 shadow-[0_8px_16px_rgba(0,82,204,0.15)] hover:bg-primary-container active:scale-95 transition-all duration-200" id="btn-add-cart">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span class="font-label-md text-label-md font-bold text-[16px]" id="total-display">Ajouter au panier • 15.000 GNF</span>
+</button>
+</div>
+<!-- Script for Stepper Logic -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const minusBtn = document.getElementById('btn-minus');
+            const plusBtn = document.getElementById('btn-plus');
+            const qtyDisplay = document.getElementById('qty-display');
+            const totalDisplay = document.getElementById('total-display');
+            const unitPrice = 15000;
+            let qty = 1;
+
+            const updateDisplay = () => {
+                qtyDisplay.textContent = qty;
+                const total = unitPrice * qty;
+                totalDisplay.textContent = `Ajouter au panier • ${total.toLocaleString('fr-FR').replace(/\s/g, '.')} GNF`;
+                
+                if (qty <= 1) {
+                    minusBtn.classList.add('opacity-40', 'cursor-not-allowed');
+                    minusBtn.classList.remove('active:scale-95', 'hover:text-on-surface');
+                } else {
+                    minusBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                    minusBtn.classList.add('active:scale-95', 'hover:text-on-surface');
+                }
+            };
+
+            minusBtn.addEventListener('click', () => {
+                if (qty > 1) {
+                    qty--;
+                    updateDisplay();
+                }
+            });
+
+            plusBtn.addEventListener('click', () => {
+                if (qty < 20) { // arbitrary limit for demo
+                    qty++;
+                    updateDisplay();
+                }
+            });
+
+            // Button click animation
+            document.getElementById('btn-add-cart').addEventListener('click', function() {
+                const originalText = totalDisplay.textContent;
+                const originalIcon = this.querySelector('.material-symbols-outlined').textContent;
+                
+                this.classList.add('bg-secondary', 'text-on-secondary');
+                this.classList.remove('bg-primary', 'text-on-primary');
+                this.querySelector('.material-symbols-outlined').textContent = 'check_circle';
+                totalDisplay.textContent = 'Ajouté avec succès';
+                
+                setTimeout(() => {
+                    this.classList.remove('bg-secondary', 'text-on-secondary');
+                    this.classList.add('bg-primary', 'text-on-primary');
+                    this.querySelector('.material-symbols-outlined').textContent = originalIcon;
+                    totalDisplay.textContent = originalText;
+                }, 2000);
+            });
+
+            updateDisplay();
+        });
+    </script>
+</body></html>

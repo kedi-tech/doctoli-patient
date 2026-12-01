@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Mon Profil</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#b2c5ff",
+                    "surface-tint": "#0c56d0",
+                    "surface-dim": "#dadadc",
+                    "on-secondary-container": "#007147",
+                    "surface-container": "#eeeef0",
+                    "on-tertiary-container": "#cfd3d7",
+                    "on-background": "#1a1c1e",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "primary": "#003d9b",
+                    "surface-container-low": "#f3f3f6",
+                    "secondary": "#006d43",
+                    "surface": "#f9f9fc",
+                    "on-error": "#ffffff",
+                    "primary-container": "#0052cc",
+                    "inverse-on-surface": "#f0f0f3",
+                    "surface-bright": "#f9f9fc",
+                    "tertiary": "#3f4447",
+                    "secondary-fixed": "#78fbb6",
+                    "on-secondary-fixed-variant": "#005232",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#565b5f",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "background": "#f9f9fc",
+                    "tertiary-fixed-dim": "#c3c7cb",
+                    "secondary-container": "#75f8b3",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#dae2ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#171c1f",
+                    "on-primary-fixed": "#001848",
+                    "secondary-fixed-dim": "#59de9b",
+                    "outline-variant": "#c3c6d6",
+                    "on-surface": "#1a1c1e",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "on-secondary-fixed": "#002111",
+                    "tertiary-fixed": "#dfe3e7",
+                    "surface-container-high": "#e8e8ea",
+                    "inverse-surface": "#2f3133",
+                    "on-surface-variant": "#434654",
+                    "on-primary-container": "#c4d2ff",
+                    "outline": "#737685",
+                    "surface-variant": "#e2e2e5",
+                    "surface-container-highest": "#e2e2e5",
+                    "primary-fixed-dim": "#b2c5ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "gutter": "16px",
+                    "stack-sm": "8px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Outfit"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Outfit"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Outfit"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background pb-[80px]">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface shadow-sm z-40 hidden md:flex">
+<div class="flex items-center justify-between px-container-margin py-stack-md w-full">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A small, circular profile picture of a young Guinean woman with a warm smile, wearing a neat professional blouse. Bright, natural lighting, high contrast, crisp modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLdQvtaCC3vTzg6cfNknBmdzcnNtova_7uLfRYJSegHyndaA-lAtbmkw2VcfAd94JAdPsj5ibHZf1emL6-cePG1oUj11i3X9j2mouNYwssDLUAOotRGTLNgQ5uHgSlgZnx_5n__2Dq57wT_R8qe_ftQgeEpOOtu7zPIrc1RLFuyogcpxiLKQFhq2W598aJcftqWVvxeLyEwKz78OGcHtKmL4KX277B_ORU65_9WV8KBW1Z-smYgq2bvA"/>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Mon Profil</h1>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-screen-md mx-auto px-container-margin py-stack-lg flex flex-col gap-stack-lg">
+<!-- Profile Header (Mobile mainly, but visible on web too) -->
+<section class="flex flex-col items-center text-center gap-stack-sm md:hidden">
+<img class="w-24 h-24 rounded-full object-cover shadow-sm mb-2" data-alt="A small, circular profile picture of a young Guinean woman with a warm smile, wearing a neat professional blouse. Bright, natural lighting, high contrast, crisp modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0kwnuCcLxT93pXNqWlcDBdPsc-1WIPoaffNrJQzHmcve7prVS3bdxYt9nV64DQpLyROn8_5qE82puIGZyZc9kXl4cnq3cH6-5TVsCrO1sxEysaIrbbdQP42zchWT8u_Bud2TR23GLq90OhEfrSos2Iql4OkrJ6dG7VrKLC5-R9QQ_wBZaemaPQ5n-tP5taiUWQ8Xf59HX-HdlVf5FOCpRaX7zxT2bmqhQ66uZeC0tFWAJHrqORn3j5A"/>
+<h2 class="font-headline-sm text-headline-sm text-on-background">Amina Diallo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">+224 62X XX XX XX</p>
+</section>
+<!-- Informations personnelles -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-surface-variant overflow-hidden">
+<div class="px-gutter py-stack-sm bg-surface-container-low border-b border-surface-variant">
+<h3 class="font-label-md text-label-md text-primary">Informations personnelles</h3>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between px-gutter py-stack-md border-b border-surface-variant hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">person</span>
+<div>
+<p class="font-body-md text-body-md">Nom complet</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Amina Diallo</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between px-gutter py-stack-md border-b border-surface-variant hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">calendar_month</span>
+<div>
+<p class="font-body-md text-body-md">Date de naissance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">15 Mai 1990</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between px-gutter py-stack-md hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">location_on</span>
+<div>
+<p class="font-body-md text-body-md">Adresse de livraison</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Ratoma, Conakry</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Santé et Assurance -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-surface-variant overflow-hidden">
+<div class="px-gutter py-stack-sm bg-surface-container-low border-b border-surface-variant">
+<h3 class="font-label-md text-label-md text-primary">Santé et Assurance</h3>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between px-gutter py-stack-md border-b border-surface-variant hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">health_and_safety</span>
+<div>
+<p class="font-body-md text-body-md">Ma couverture santé</p>
+<p class="font-label-sm text-label-sm text-secondary">Actif (INAMO)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between px-gutter py-stack-md border-b border-surface-variant hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">receipt_long</span>
+<div>
+<p class="font-body-md text-body-md">Historique des ordonnances</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between px-gutter py-stack-md hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">local_hospital</span>
+<div>
+<p class="font-body-md text-body-md">Cliniques enregistrées</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Paiement et Sécurité -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-surface-variant overflow-hidden">
+<div class="px-gutter py-stack-sm bg-surface-container-low border-b border-surface-variant">
+<h3 class="font-label-md text-label-md text-primary">Paiement et Sécurité</h3>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between px-gutter py-stack-md border-b border-surface-variant hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">account_balance_wallet</span>
+<div>
+<p class="font-body-md text-body-md">Modes de paiement</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Orange Money, Moov</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between px-gutter py-stack-md hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">lock</span>
+<div>
+<p class="font-body-md text-body-md">Sécurité</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Code PIN, Biométrie</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Application -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,82,204,0.04)] border border-surface-variant overflow-hidden mb-stack-lg">
+<div class="px-gutter py-stack-sm bg-surface-container-low border-b border-surface-variant">
+<h3 class="font-label-md text-label-md text-primary">Application</h3>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between px-gutter py-stack-md border-b border-surface-variant hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">help</span>
+<div>
+<p class="font-body-md text-body-md">Aide &amp; Support</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between px-gutter py-stack-md border-b border-surface-variant hover:bg-surface-container-lowest transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">settings</span>
+<div>
+<p class="font-body-md text-body-md">Paramètres</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between px-gutter py-stack-md hover:bg-error-container transition-colors cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-error">logout</span>
+<div>
+<p class="font-body-md text-body-md text-error">Déconnexion</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container shadow-[0_-4px_12px_rgba(0,82,204,0.08)] md:hidden">
+<div class="flex justify-around items-center w-full px-2 py-3">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-200 rounded-lg p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm">Accueil</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-200 rounded-lg p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">medical_services</span>
+<span class="font-label-sm text-label-sm">Pharmacie</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-200 rounded-lg p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">stethoscope</span>
+<span class="font-label-sm text-label-sm">Consultation</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-200 rounded-lg p-2 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">receipt_long</span>
+<span class="font-label-sm text-label-sm">Commandes</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-200 min-w-[64px]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm font-semibold">Profil</span>
+</button>
+</div>
+</nav>
+</body></html>

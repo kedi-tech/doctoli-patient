@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Connexion</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1a1c1e",
+                        "tertiary-fixed": "#dfe3e7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#007147",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container": "#eeeef0",
+                        "surface-container-highest": "#e2e2e5",
+                        "tertiary": "#3f4447",
+                        "on-secondary-fixed-variant": "#005232",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c3c6d6",
+                        "surface-container-high": "#e8e8ea",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "on-tertiary-container": "#cfd3d7",
+                        "on-background": "#1a1c1e",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0c56d0",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-container": "#75f8b3",
+                        "outline": "#737685",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c4d2ff",
+                        "surface-bright": "#f9f9fc",
+                        "primary": "#003d9b",
+                        "surface-variant": "#e2e2e5",
+                        "surface-dim": "#dadadc",
+                        "on-tertiary-fixed": "#171c1f",
+                        "inverse-surface": "#2f3133",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f3",
+                        "secondary-fixed": "#78fbb6",
+                        "surface-container-low": "#f3f3f6",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "primary-container": "#0052cc",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "background": "#f9f9fc",
+                        "tertiary-container": "#565b5f",
+                        "tertiary-fixed-dim": "#c3c7cb",
+                        "on-surface-variant": "#434654",
+                        "secondary": "#006d43",
+                        "on-primary-fixed": "#001848",
+                        "secondary-fixed-dim": "#59de9b",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9fc",
+                        "on-secondary-fixed": "#002111"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "unit": "4px",
+                        "container-margin": "20px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide number input spinners */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased relative overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background Element -->
+<div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-primary-fixed to-transparent opacity-30 -z-10 pointer-events-none"></div>
+<main class="flex-1 flex flex-col items-center justify-center p-container-margin w-full max-w-md mx-auto">
+<!-- Brand Header -->
+<div class="mb-stack-lg flex flex-col items-center">
+<div class="w-16 h-16 mb-stack-sm rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<img alt="DÔCTÔLI Logo" class="w-full h-full object-contain p-2" data-alt="A clean, modern medical cross logo combining deep trust blue and soft health green. The design is minimalist, vector-style, set against a pure white background, conveying security and modern healthcare in a corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa4rFTJPVUvCvYAgE-VNlcJDDxv5gpGvBRxYAVhh4y3gkDQQVKJ7t6f2wf7_8bYSEjZoZO-c0CVgtkfBmnJhG8oqf4uke1tVllEcCgdw-jQe3kZgWMTLJpM5K2qw45qGZOMSqFYQGdZQ68x9FoBe9vcX2OlVqcgl3zsoZva7Aq74xSMdNJ1o60xxHE310qy_4yqu4iLK-piGu2_D2Q9o76H-Emz2NRRu69X6rdvjMsDILcoblYCDF4kg"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">DÔCTÔLI</h1>
+<p class="font-body-md text-body-md text-secondary mt-1">healthcare</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest w-full rounded-xl shadow-[0_4px_24px_rgba(0,82,204,0.06)] border border-outline-variant/30 overflow-hidden relative z-10 transition-all duration-300">
+<!-- Step 1: Phone Input -->
+<div class="p-6 sm:p-8 flex flex-col gap-stack-lg transition-opacity duration-300" id="step-phone">
+<div class="text-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Bienvenue</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Connectez-vous pour accéder à vos services de santé.</p>
+</div>
+<form class="flex flex-col gap-stack-md" id="phone-form" onsubmit="event.preventDefault(); showOTPStep();">
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-md text-label-md text-on-surface" for="phone">Numéro de téléphone</label>
+<div class="relative flex items-center">
+<!-- Country Code Prefix -->
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+<span class="font-body-md text-body-md text-on-surface font-medium">+224</span>
+</div>
+<input class="w-full pl-16 pr-4 py-4 bg-surface rounded-xl border border-outline-variant text-on-surface font-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-shadow" id="phone" maxlength="9" name="phone" pattern="[0-9]{9}" placeholder="62X XX XX XX" required="" type="tel"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+                            Vos données sont sécurisées
+                        </p>
+</div>
+<button class="w-full mt-2 bg-primary text-on-primary py-4 rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors active:scale-[0.98]" type="submit">
+                        Recevoir le code OTP
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Step 2: OTP Verification (Hidden initially) -->
+<div class="hidden p-6 sm:p-8 flex-col gap-stack-lg absolute inset-0 bg-surface-container-lowest z-20" id="step-otp">
+<div class="flex items-center gap-4 mb-2">
+<button class="p-2 -ml-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors" onclick="showPhoneStep()" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Vérification</h2>
+</div>
+<div class="text-left mb-4">
+<p class="font-body-md text-body-md text-on-surface-variant">Nous avons envoyé un code à 6 chiffres au <br/><strong class="text-on-surface" id="display-phone">+224 620 00 00 00</strong></p>
+</div>
+<form class="flex flex-col gap-stack-lg" onsubmit="event.preventDefault();">
+<div class="flex justify-between gap-2">
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center font-headline-md text-headline-md bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all otp-input" maxlength="1" type="number"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center font-headline-md text-headline-md bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all otp-input" maxlength="1" type="number"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center font-headline-md text-headline-md bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all otp-input" maxlength="1" type="number"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center font-headline-md text-headline-md bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all otp-input" maxlength="1" type="number"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center font-headline-md text-headline-md bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all otp-input" maxlength="1" type="number"/>
+<input class="w-12 h-14 sm:w-14 sm:h-16 text-center font-headline-md text-headline-md bg-surface rounded-xl border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all otp-input" maxlength="1" type="number"/>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-4 rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-on-secondary-container transition-colors active:scale-[0.98]" type="submit">
+                        Vérifier le code
+                        <span class="material-symbols-outlined icon-fill text-[20px]">check_circle</span>
+</button>
+</form>
+<div class="text-center mt-4">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Vous n'avez pas reçu le code ? 
+                        <button class="text-primary font-label-md text-label-md hover:underline ml-1" type="button">Renvoyer</button>
+</p>
+</div>
+</div>
+</div>
+<!-- Support Link -->
+<div class="mt-stack-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">help</span>
+                Besoin d'aide ?
+            </a>
+</div>
+</main>
+<script>
+        // Simple Interaction Logic for Demonstration
+        const stepPhone = document.getElementById('step-phone');
+        const stepOtp = document.getElementById('step-otp');
+        const phoneInput = document.getElementById('phone');
+        const displayPhone = document.getElementById('display-phone');
+        
+        function showOTPStep() {
+            if(phoneInput.value) {
+                displayPhone.textContent = `+224 ${phoneInput.value.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, "$1 $2 $3 $4")}`;
+            }
+            stepPhone.classList.add('opacity-0');
+            setTimeout(() => {
+                stepPhone.classList.add('hidden');
+                stepOtp.classList.remove('hidden');
+                stepOtp.classList.add('flex');
+                // Focus first OTP input
+                document.querySelector('.otp-input').focus();
+            }, 300);
+        }
+
+        function showPhoneStep() {
+            stepOtp.classList.add('hidden');
+            stepOtp.classList.remove('flex');
+            stepPhone.classList.remove('hidden');
+            setTimeout(() => {
+                stepPhone.classList.remove('opacity-0');
+            }, 50);
+        }
+
+        // OTP Input Auto-advance logic
+        const otpInputs = document.querySelectorAll('.otp-input');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', function() {
+                if (this.value.length > 1) {
+                    this.value = this.value.slice(0, 1); // Prevent multiple digits
+                }
+                if (this.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mon Panier - DÔCTÔLI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#dadadc",
+                      "on-error": "#ffffff",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#2f3133",
+                      "surface-container-high": "#e8e8ea",
+                      "background": "#f9f9fc",
+                      "on-tertiary-fixed-variant": "#43474b",
+                      "on-surface-variant": "#434654",
+                      "on-secondary-fixed-variant": "#005232",
+                      "surface": "#f9f9fc",
+                      "on-background": "#1a1c1e",
+                      "on-tertiary-container": "#cfd3d7",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "secondary-fixed": "#78fbb6",
+                      "surface-variant": "#e2e2e5",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed": "#171c1f",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#001848",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#c3c6d6",
+                      "surface-container-low": "#f3f3f6",
+                      "primary": "#003d9b",
+                      "outline": "#737685",
+                      "secondary-fixed-dim": "#59de9b",
+                      "tertiary-fixed": "#dfe3e7",
+                      "secondary": "#006d43",
+                      "primary-fixed": "#dae2ff",
+                      "on-secondary-container": "#007147",
+                      "tertiary-fixed-dim": "#c3c7cb",
+                      "tertiary": "#3f4447",
+                      "inverse-primary": "#b2c5ff",
+                      "surface-container": "#eeeef0",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#f0f0f3",
+                      "tertiary-container": "#565b5f",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "surface-tint": "#0c56d0",
+                      "on-surface": "#1a1c1e",
+                      "on-secondary-fixed": "#002111",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#0052cc",
+                      "on-primary-container": "#c4d2ff",
+                      "surface-bright": "#f9f9fc",
+                      "surface-container-highest": "#e2e2e5",
+                      "secondary-container": "#75f8b3",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "unit": "4px",
+                      "container-margin": "20px",
+                      "stack-lg": "24px",
+                      "stack-sm": "8px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Outfit"],
+                      "headline-lg-mobile": ["Outfit"],
+                      "headline-sm": ["Outfit"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Outfit"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-surface w-full top-0 sticky shadow-sm z-50">
+<div class="flex items-center justify-between px-container-margin py-stack-md w-full">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-150 p-2 -ml-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Mon Panier</h1>
+</div>
+<button class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">delete_outline</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-3xl mx-auto px-container-margin py-stack-lg space-y-stack-lg">
+<!-- Cart Items -->
+<section class="space-y-stack-md">
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-md flex gap-stack-md shadow-sm">
+<div class="w-20 h-20 rounded-lg bg-surface-container-low flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="Paracétamol 500mg" class="object-cover w-full h-full" data-alt="A small white pill box labeled Paracétamol 500mg, set against a pristine, brightly lit medical-blue background with soft, natural lighting. The style is modern, clinical, and clean, highlighting pharmaceutical reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEGmI7F1rKpVPb8C-aPNA13yLY4E9t1nBA6SOgoVDDgPCSF2BqN_KiuisuMmLq_Blr1k002SEyHq0osWh3aPqI4EQxS7MYkDSvQOPFLb-Ml11ojQHUm2xbreCx9MhZVK_pPKRaF1ivBW-N5q1ibpN_wVPR--SrUdj0-gnaIEPOHx8w43aA4iM15gGFFFi4B9cqfCsDTEKid_L0oqvsKHcOg-lnBce-AadqWmzTDD2Db3cGW3t3UPQi5Q"/>
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1">Paracétamol 500mg</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Boîte de 20 comprimés</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">15.000 GNF</span>
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface">
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-l-lg active:scale-95"><span class="material-symbols-outlined text-[20px]">remove</span></button>
+<span class="w-8 text-center font-label-md text-label-md">2</span>
+<button class="w-8 h-8 flex items-center justify-center text-primary hover:bg-surface-container-highest transition-colors rounded-r-lg active:scale-95"><span class="material-symbols-outlined text-[20px]">add</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-md flex gap-stack-md shadow-sm">
+<div class="w-20 h-20 rounded-lg bg-surface-container-low flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="Sirop Vitamine C" class="object-cover w-full h-full" data-alt="A small glass bottle of orange vitamin C syrup, set against a pristine, brightly lit medical-blue background with soft, natural lighting. The style is modern, clinical, and clean, highlighting pharmaceutical reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD66FmKZownC7gCmSn776BJ7fS0jSv0wOkmp1oEYnYOv9ZZc1p70v5Im56Put3ORMeqPPXxO9VfQIyerIHrxiw083ejiVBO6Gq6-M1haM9VRhd-GhHxMETmt5pc1PNu7OYX5mQ3IH-_HRIJhJCSlanEiqOC8ciLXLJnG-AsF5iF7oUXZdiYn0Ru_a2VXjfj3vkr_XMfIa964PUGWUe-F3qrKvhRXIPzRErsoZKttEHoMcKwHGwhmKj_lg"/>
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1">Sirop Vitamine C</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Flacon 125ml</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">35.000 GNF</span>
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface">
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-l-lg active:scale-95"><span class="material-symbols-outlined text-[20px]">remove</span></button>
+<span class="w-8 text-center font-label-md text-label-md">1</span>
+<button class="w-8 h-8 flex items-center justify-center text-primary hover:bg-surface-container-highest transition-colors rounded-r-lg active:scale-95"><span class="material-symbols-outlined text-[20px]">add</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Delivery Options -->
+<section class="space-y-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Options de livraison</h2>
+<div class="space-y-unit">
+<label class="flex items-center gap-stack-md p-stack-md bg-surface-container-lowest border border-primary rounded-xl cursor-pointer shadow-sm relative overflow-hidden transition-all duration-200">
+<div class="absolute inset-0 bg-primary/5"></div>
+<input checked="" class="text-primary focus:ring-primary w-5 h-5 border-outline z-10" name="delivery" type="radio"/>
+<div class="flex-grow z-10">
+<span class="block font-label-md text-label-md text-on-surface">Livraison à domicile</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Livraison sous 2-4 heures</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface z-10">10.000 GNF</span>
+</label>
+<label class="flex items-center gap-stack-md p-stack-md bg-surface-container-lowest border border-surface-variant rounded-xl cursor-pointer hover:bg-surface-container-highest transition-colors">
+<input class="text-primary focus:ring-primary w-5 h-5 border-outline" name="delivery" type="radio"/>
+<div class="flex-grow">
+<span class="block font-label-md text-label-md text-on-surface">Retrait en pharmacie</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Pharmacie Centrale, Dixinn</span>
+</div>
+<span class="font-label-md text-label-md text-secondary">Gratuit</span>
+</label>
+</div>
+</section>
+<!-- Payment Options -->
+<section class="space-y-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Mode de paiement</h2>
+<div class="space-y-unit">
+<label class="flex items-center gap-stack-md p-stack-md bg-surface-container-lowest border border-primary rounded-xl cursor-pointer shadow-sm relative overflow-hidden transition-all duration-200">
+<div class="absolute inset-0 bg-primary/5"></div>
+<input checked="" class="text-primary focus:ring-primary w-5 h-5 border-outline z-10" name="payment" type="radio"/>
+<div class="flex-grow z-10 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">smartphone</span>
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Paiement Mobile Money</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Orange Money, Moov Money</span>
+</div>
+</div>
+</label>
+<label class="flex items-center gap-stack-md p-stack-md bg-surface-container-lowest border border-surface-variant rounded-xl cursor-pointer hover:bg-surface-container-highest transition-colors">
+<input class="text-primary focus:ring-primary w-5 h-5 border-outline" name="payment" type="radio"/>
+<div class="flex-grow flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">payments</span>
+<span class="block font-label-md text-label-md text-on-surface">Paiement à la livraison</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Order Summary -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-lg space-y-stack-md shadow-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface border-b border-surface-variant pb-stack-sm">Résumé de la commande</h2>
+<div class="space-y-stack-sm">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-body-md text-body-md">Sous-total (3 articles)</span>
+<span class="font-label-md text-label-md">65.000 GNF</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-body-md text-body-md">Frais de livraison</span>
+<span class="font-label-md text-label-md">10.000 GNF</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-stack-sm border-t border-surface-variant">
+<span class="font-headline-sm text-headline-sm text-on-surface">Total</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">75.000 GNF</span>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="fixed bottom-0 left-0 right-0 p-container-margin bg-surface-container-lowest border-t border-surface-variant shadow-[0_-4px_12px_rgba(0,82,204,0.08)] md:static md:bg-transparent md:border-none md:shadow-none md:p-0 md:mt-stack-lg md:mb-stack-lg md:max-w-3xl md:mx-auto w-full z-40">
+<button class="w-full bg-primary text-on-primary font-headline-sm text-headline-sm py-4 rounded-xl shadow-sm hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+            Confirmer la commande
+            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</body></html>

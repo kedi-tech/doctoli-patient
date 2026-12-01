@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Suivi des Commandes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1a1c1e",
+                        "tertiary-fixed": "#dfe3e7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#007147",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container": "#eeeef0",
+                        "surface-container-highest": "#e2e2e5",
+                        "tertiary": "#3f4447",
+                        "on-secondary-fixed-variant": "#005232",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c3c6d6",
+                        "surface-container-high": "#e8e8ea",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "on-tertiary-container": "#cfd3d7",
+                        "on-background": "#1a1c1e",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0c56d0",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-container": "#75f8b3",
+                        "outline": "#737685",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c4d2ff",
+                        "surface-bright": "#f9f9fc",
+                        "primary": "#003d9b",
+                        "surface-variant": "#e2e2e5",
+                        "surface-dim": "#dadadc",
+                        "on-tertiary-fixed": "#171c1f",
+                        "inverse-surface": "#2f3133",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f3",
+                        "secondary-fixed": "#78fbb6",
+                        "surface-container-low": "#f3f3f6",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "primary-container": "#0052cc",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "background": "#f9f9fc",
+                        "tertiary-container": "#565b5f",
+                        "tertiary-fixed-dim": "#c3c7cb",
+                        "on-surface-variant": "#434654",
+                        "secondary": "#006d43",
+                        "on-primary-fixed": "#001848",
+                        "secondary-fixed-dim": "#59de9b",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9fc",
+                        "on-secondary-fixed": "#002111"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "unit": "4px",
+                        "container-margin": "20px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface shadow-sm z-40 hidden md:flex items-center justify-between px-container-margin py-stack-md">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">DÔCTÔLI</h1>
+</div>
+<nav class="flex items-center gap-6">
+<a class="text-on-surface-variant font-label-md text-label-md hover:opacity-80 transition-opacity" href="#">Accueil</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:opacity-80 transition-opacity" href="#">Pharmacie</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:opacity-80 transition-opacity" href="#">Consultation</a>
+<a class="text-primary font-label-md text-label-md font-bold hover:opacity-80 transition-opacity" href="#">Commandes</a>
+</nav>
+<div class="flex items-center gap-4">
+<button aria-label="Notifications" class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A smiling Guinean healthcare professional looking forward, dressed in clean, modern medical attire, well-lit portrait against a light blue, clinical background to represent user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT6Bsc0t3UovqLXsaUv_MHy0tICnwxhntTRCtAbDoqGo11wRY89DtUibwLzyBHG5t24Qp6drmZcClsz6jQarTBFtln8AubYfTZcibroFFDb9m9rfJ9SVB49nwZxD77Bhv3Bee0pZAGSENJ2r-U8BN9EPz1fSO3Zqsh09iT2X5sEwHkY0WN5TE7G1YC3qfqMixhHbXaYLjvX_H26gAuf3Y5fBGG049ubsIJSgLFSwYC8P5yMkCiHmAtnQ"/>
+</div>
+</div>
+</header>
+<!-- Mobile Header -->
+<header class="w-full top-0 sticky bg-surface shadow-sm z-40 flex md:hidden items-center justify-between px-container-margin py-stack-md">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">DÔCTÔLI</h1>
+<div class="flex items-center gap-4">
+<button aria-label="Notifications" class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A smiling Guinean healthcare professional looking forward, dressed in clean, modern medical attire, well-lit portrait against a light blue, clinical background to represent user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp_RMtTKtYQGV2dUzhHpu5CBgUU_X0irUWBNRSWid3MM6R4C_6qCQjM45MZjnoaNRHhlk3WmaD_IXu2MeXEhhl3lwQQq7ydyHcY5wSu8LVxztnprJStrzco6PqDW9mjtK0z2zKuVbSKiWAiGM3IYD3EwmMIZ9cXLGj6_nBsW6hsQAutfc4BQAeLIR23p-tshkTu2uEL5iQ1BtvUd3EgQE8deG5LyD7RrCyeqdws3VH7lJ6k1EhUcdowg"/>
+</div>
+</div>
+</header>
+<main class="max-w-3xl mx-auto px-container-margin pt-stack-lg">
+<div class="mb-stack-lg">
+<h2 class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-surface mb-unit">Vos Commandes</h2>
+<p class="text-on-surface-variant font-body-md">Suivez l'état de vos ordonnances et achats en pharmacie.</p>
+</div>
+<!-- Order List Container -->
+<div class="space-y-stack-md">
+<!-- Active Order Card (Detailed) -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-gutter border-b border-surface-variant bg-surface-container-low flex justify-between items-start">
+<div>
+<span class="font-label-sm text-label-sm text-secondary px-3 py-1 bg-secondary-container rounded-full mb-2 inline-block">PRÉPARATION</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Commande #CMD-8492</h3>
+<p class="text-on-surface-variant font-body-md text-sm mt-1">Pharmacie Centrale, Conakry • 24 Oct 2023</p>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface font-bold">145,000 GNF</span>
+</div>
+</div>
+<div class="p-gutter">
+<!-- Vertical Timeline -->
+<div class="relative pl-6 space-y-6 before:absolute before:inset-y-0 before:left-3 before:w-0.5 before:bg-surface-variant">
+<!-- Step 1: Completed -->
+<div class="relative">
+<span class="absolute -left-6 w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[14px]" data-icon="check" data-weight="fill">check</span>
+</span>
+<div class="pl-4">
+<h4 class="font-label-md text-label-md text-on-surface">En Attente</h4>
+<p class="text-on-surface-variant text-xs">Ordonnance envoyée le 24 Oct, 09:15</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="relative">
+<span class="absolute -left-6 w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[14px]" data-icon="check" data-weight="fill">check</span>
+</span>
+<div class="pl-4">
+<h4 class="font-label-md text-label-md text-on-surface">Validation Pharmacie</h4>
+<p class="text-on-surface-variant text-xs">Validé par Pharmacie Centrale le 24 Oct, 09:40</p>
+</div>
+</div>
+<!-- Step 3: Completed -->
+<div class="relative">
+<span class="absolute -left-6 w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[14px]" data-icon="check" data-weight="fill">check</span>
+</span>
+<div class="pl-4">
+<h4 class="font-label-md text-label-md text-on-surface">Devis Accepté</h4>
+<p class="text-on-surface-variant text-xs">Devis de 145,000 GNF accepté le 24 Oct, 10:05</p>
+</div>
+</div>
+<!-- Step 4: Completed -->
+<div class="relative">
+<span class="absolute -left-6 w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[14px]" data-icon="check" data-weight="fill">check</span>
+</span>
+<div class="pl-4">
+<h4 class="font-label-md text-label-md text-on-surface">Paiement Effectué</h4>
+<p class="text-on-surface-variant text-xs">Paiement Mobile Money confirmé le 24 Oct, 10:10</p>
+</div>
+</div>
+<!-- Step 5: Active -->
+<div class="relative">
+<span class="absolute -left-6 w-6 h-6 rounded-full bg-secondary-container border-2 border-secondary flex items-center justify-center shadow-sm z-10">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</span>
+<div class="pl-4">
+<h4 class="font-label-md text-label-md text-on-surface font-bold text-secondary">Préparation en cours</h4>
+<p class="text-on-surface-variant text-xs">Vos médicaments sont en cours d'emballage.</p>
+</div>
+</div>
+<!-- Step 6: Pending -->
+<div class="relative">
+<span class="absolute -left-[22px] w-5 h-5 rounded-full bg-surface border-2 border-surface-variant flex items-center justify-center z-10"></span>
+<div class="pl-4 opacity-50">
+<h4 class="font-label-md text-label-md text-on-surface-variant">Livré / Prêt pour retrait</h4>
+<p class="text-on-surface-variant text-xs">En attente de finalisation.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-gutter border-t border-surface-variant bg-surface flex justify-end gap-4">
+<button class="font-label-md text-label-md text-primary hover:opacity-80 transition-opacity active:scale-95 duration-150">Contacter Pharmacie</button>
+<button class="font-label-md text-label-md bg-primary text-on-primary px-6 py-2 rounded-xl shadow-sm hover:opacity-80 transition-opacity active:scale-95 duration-150">Détails Ordonnance</button>
+</div>
+</div>
+<!-- Past Order Card -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm p-gutter flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">#CMD-7102</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-2 py-0.5 bg-surface-variant rounded-full">LIVRÉ</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm">Pharmacie Santé Plus • 12 Sep 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-4 sm:flex-col sm:items-end w-full sm:w-auto justify-between sm:justify-center">
+<span class="font-label-md text-label-md text-on-surface font-bold">85,500 GNF</span>
+<button class="text-primary font-label-sm text-label-sm hover:opacity-80 transition-opacity flex items-center gap-1">
+                         Voir reçu <span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Past Order Card -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm p-gutter flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">#CMD-6541</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-2 py-0.5 bg-surface-variant rounded-full">ANNULÉ</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm">Pharmacie de Garde • 05 Aou 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-4 sm:flex-col sm:items-end w-full sm:w-auto justify-between sm:justify-center">
+<span class="font-label-md text-label-md text-on-surface font-bold text-on-surface-variant line-through">120,000 GNF</span>
+<button class="text-primary font-label-sm text-label-sm hover:opacity-80 transition-opacity flex items-center gap-1">
+                         Détails <span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container md:hidden shadow-[0_-4px_12px_rgba(0,82,204,0.08)]">
+<div class="flex justify-around items-center w-full px-2 py-3">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Accueil</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="medical_services">medical_services</span>
+<span class="font-label-sm text-label-sm">Pharmacie</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="stethoscope">stethoscope</span>
+<span class="font-label-sm text-label-sm">Consultation</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:bg-surface-container-highest transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long" data-weight="fill">receipt_long</span>
+<span class="font-label-sm text-label-sm font-bold">Commandes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-90 duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profil</span>
+</a>
+</div>
+</nav>
+</body></html>

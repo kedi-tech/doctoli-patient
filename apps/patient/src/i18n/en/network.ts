@@ -1,0 +1,52 @@
+import type { EstablishmentKind } from '@doctoli/domain/network';
+
+import type { networkFr } from '@/i18n/fr/network';
+
+export const networkEn: typeof networkFr = {
+  title: (insurerName: string) => `${insurerName} network`,
+  subtitle: 'Hospitals, clinics and pharmacies in your insurer’s network.',
+  noInsurance: 'Add your insurance to see your care network',
+  addInsurance: 'Add my insurance',
+  pending: 'Your network will appear as soon as your rights are verified.',
+  inactive: 'Your rights are not active. Update your insurance to see your care network.',
+  locating: 'Finding your location…',
+  fallbackNotice: 'Location unavailable: distances are measured from central Conakry.',
+  view: { map: 'Map', list: 'List' },
+  mapUnavailable: 'The map is not available here. Use the list.',
+  kind: {
+    hopital: 'Hospital',
+    clinique: 'Clinic',
+    pharmacie: 'Pharmacy',
+  } as Record<EstablishmentKind, string>,
+  open: 'Open',
+  closed: 'Closed',
+  onDuty: 'On duty',
+  count: (n: number) => (n === 1 ? `${n} establishment` : `${n} establishments`),
+  filters: {
+    title: 'Filters',
+    type: 'Type',
+    specialty: 'Specialty',
+    allSpecialties: 'All',
+    openNow: 'Open now / on duty',
+    distance: 'Distance',
+    anyDistance: 'All',
+    km: (n: number) => `${n} km`,
+    show: 'Show filters',
+    hide: 'Hide filters',
+  },
+  empty: 'No establishment matches your filters.',
+  reset: 'Reset',
+  sheet: {
+    today: (ranges: string) => `Today: ${ranges}`,
+    closedToday: 'Closed today',
+    allDay: 'Today: open 24/7',
+    onDutyUntil: (time: string) => `On duty until ${time}`,
+    specialties: 'Specialties',
+    directions: 'Directions',
+    call: 'Call',
+    close: 'Close',
+    away: (distance: string) => `${distance} away`,
+    directionsFailed: 'Could not open directions on this phone.',
+    callFailed: (phone: string) => `Could not start the call. Dial ${phone}.`,
+  },
+};

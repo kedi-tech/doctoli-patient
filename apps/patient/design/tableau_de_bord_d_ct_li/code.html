@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DÔCTÔLI - Patient Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Outfit & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1a1c1e",
+                        "tertiary-fixed": "#dfe3e7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#007147",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container": "#eeeef0",
+                        "surface-container-highest": "#e2e2e5",
+                        "tertiary": "#3f4447",
+                        "on-secondary-fixed-variant": "#005232",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c3c6d6",
+                        "surface-container-high": "#e8e8ea",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "on-tertiary-container": "#cfd3d7",
+                        "on-background": "#1a1c1e",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0c56d0",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-container": "#75f8b3",
+                        "outline": "#737685",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c4d2ff",
+                        "surface-bright": "#f9f9fc",
+                        "primary": "#003d9b",
+                        "surface-variant": "#e2e2e5",
+                        "surface-dim": "#dadadc",
+                        "on-tertiary-fixed": "#171c1f",
+                        "inverse-surface": "#2f3133",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f3",
+                        "secondary-fixed": "#78fbb6",
+                        "surface-container-low": "#f3f3f6",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "primary-container": "#0052cc",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "background": "#f9f9fc",
+                        "tertiary-container": "#565b5f",
+                        "tertiary-fixed-dim": "#c3c7cb",
+                        "on-surface-variant": "#434654",
+                        "secondary": "#006d43",
+                        "on-primary-fixed": "#001848",
+                        "secondary-fixed-dim": "#59de9b",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9fc",
+                        "on-secondary-fixed": "#002111"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "unit": "4px",
+                        "container-margin": "20px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-[100px] md:pb-0">
+<!-- TopAppBar from JSON -->
+<header class="bg-surface dark:bg-on-surface w-full top-0 sticky shadow-sm z-40">
+<div class="flex items-center justify-between px-container-margin py-stack-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a smiling West African woman, serving as a user profile avatar in a digital health application. The lighting is soft and flattering, set against a clean, light blue clinical background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3IamjEbTkojqsxl9LBFs6sT-sDNTYIhCC6nNtGlvH59xMw2H9Upu_vgLlDlQL39kXyWuEyrxqvgoEKp13apMEqigu4F_q7yXFtRyzkzGvsYZudXU5SxS829hqQQ6k6KnWurrOOmAqIXYFAL6gRmy_wpKkbcjuq2g9LjMMjrCZ1JEQEtrn-nMCnFSSFD9DPRllgJz14gfLEWgDE0hq40ruYNaG8pRu3xu0Q8CEWTaKJSZ82OiHWQLCbA"/>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Bonjour,</p>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">Amina</h1>
+</div>
+</div>
+<div class="flex items-center gap-4 hidden md:flex">
+<nav class="flex gap-6">
+<!-- Nav items for Web -->
+<a class="font-label-md text-label-md text-primary flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span> Accueil
+                    </a>
+<a class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-weight="fill">medical_services</span> Pharmacie
+                    </a>
+<a class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">stethoscope</span> Consultation
+                    </a>
+<a class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Commandes
+                    </a>
+</nav>
+</div>
+<button class="text-primary dark:text-inverse-primary hover:opacity-80 transition-opacity active:scale-95 duration-150 relative">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin py-stack-lg space-y-stack-lg">
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Quick Action 1: Nouvelle Commande (Spans full width on mobile, 8 cols on tablet/desktop) -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-[0_4px_12px_rgba(0,82,204,0.08)] relative overflow-hidden flex flex-col justify-between">
+<!-- Decorative background element -->
+<div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-primary-fixed opacity-50 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Nouvelle commande</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Pharmacie à domicile ou en retrait</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 mt-6 relative z-10">
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-4 px-6 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined">upload_file</span>
+                        Envoyer ordonnance
+                    </button>
+<button class="flex-1 bg-secondary text-on-secondary font-label-md text-label-md py-4 px-6 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        Acheter médicaments
+                    </button>
+</div>
+</div>
+<!-- Quick Action 2: Consultation Médicale (Spans full width on mobile, 4 cols on tablet/desktop) -->
+<div class="md:col-span-4 bg-primary text-on-primary rounded-xl p-6 shadow-[0_4px_12px_rgba(0,82,204,0.15)] relative overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-transform cursor-pointer group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-on-primary-fixed-variant opacity-80 z-0"></div>
+<div class="absolute bottom-0 right-0 p-4 opacity-20 z-0 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[100px]">stethoscope</span>
+</div>
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-full bg-on-primary/20 backdrop-blur-sm text-on-primary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">videocam</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm mb-2">Consultation médicale</h2>
+<p class="font-body-md text-body-md text-primary-fixed">Parlez à un médecin certifié maintenant.</p>
+</div>
+<div class="relative z-10 mt-6 flex items-center gap-2 font-label-md text-label-md text-secondary-container">
+                     Commencer <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+<!-- Secondary Services Grid -->
+<!-- Mes Commandes -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm hover:shadow-md transition-shadow cursor-pointer flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Mes commandes</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Suivre la livraison</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant ml-auto">chevron_right</span>
+</div>
+<!-- Mes Ordonnances -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm hover:shadow-md transition-shadow cursor-pointer flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Mes ordonnances</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Historique et renouvellement</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant ml-auto">chevron_right</span>
+</div>
+<!-- Assurance -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm hover:shadow-md transition-shadow cursor-pointer flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Assurance</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Gérer ma couverture</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant ml-auto">chevron_right</span>
+</div>
+<!-- Promotional / Health Tip Card -->
+<div class="md:col-span-12 mt-4 rounded-xl overflow-hidden relative min-h-[160px] shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A clean, modern flat lay composition featuring a glass of water, fresh green leaves, and some daily vitamins on a light, calming blue background. The lighting is bright and natural, promoting a healthy lifestyle and wellness in a clinical but warm aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0e_cwtTTd9hN4FPe3Cu7f3ShZmwkkr2gRSFqA2hyAPSVxp8b0Xy8yoxtHwJHsV4kGHdvnG9Mkw0fSTZyBV38sw8zPoFRIrcqb2ATHUorxzeg5wYu4x6eA5vnDMlFDmJ9TAHS7MxpeYGZetHK2Nv9L7aS4RDfp7ZdjEKawGGZ-hlf0ypQd_wncwxc7Uy4gJpYBDAABM4a3ZSecxi2gO65HKOKX8_g_wHM-3HTgtDNe6HziSXEdVdSE8w')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface to-transparent opacity-90"></div>
+<div class="relative z-10 p-6 max-w-md">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm mb-3">Conseil santé</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Restez hydraté pendant la saison sèche</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Buvez au moins 2 litres d'eau par jour pour maintenir votre santé.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar from JSON (Mobile Only) -->
+<nav class="bg-surface-container dark:bg-on-surface fixed bottom-0 w-full z-50 rounded-t-xl shadow-[0_-4px_12px_rgba(0,82,204,0.08)] flex justify-around items-center px-2 py-3 md:hidden">
+<!-- Active Tab: Accueil -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 duration-200 transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Accueil</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-xl px-2 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-sm text-label-sm mt-1">Pharmacie</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-xl px-2 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">stethoscope</span>
+<span class="font-label-sm text-label-sm mt-1">Consultation</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-xl px-2 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-1">Commandes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-xl px-2 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profil</span>
+</a>
+</nav>
+</body></html>
